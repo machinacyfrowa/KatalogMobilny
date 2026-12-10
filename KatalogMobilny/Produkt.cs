@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 //to trzeba dostosowac do napespace projektu, w którym będziecie tworzyć klasę Produkt
 namespace KatalogMobilny
 {
-    internal class Produkt
+    internal class Produkt : INotifyPropertyChanged
     {
         private string _nazwa;
         public string Nazwa
@@ -23,6 +24,7 @@ namespace KatalogMobilny
                 }
             }
         }
+
         // to jest prywatne pole które przechowuje wartość ceny produktu
         private double _cena;
         //to jest publiczna właściwość (pole) która pozwala na KONTROLOWANY dostęp do prywatnego pola _cena
@@ -39,6 +41,9 @@ namespace KatalogMobilny
                 else //w innym przypadku ustawiamy wartość prywatnego pola _cena na wartość podaną przez użytkownika
                 {
                     _cena = value;
+                    //wywołujemy zdarzenie PropertyChanged żeby poinformować że
+                    //zmieniła się wartość właściwości Cena
+                    OnPropertyChanged(nameof(Cena)); 
                 }
             }
         }
@@ -52,6 +57,16 @@ namespace KatalogMobilny
         {
             get { return Cena * Ilosc; }
         }
+        //zdarzenie które jest wywoływane gdy zmienia się wartość właściwości obiektu, np. Cena, Ilosc, Nazwa itp.
+        public event PropertyChangedEventHandler? PropertyChanged; // to jest zdarzenie które informuje o zmianie właściwości obiektu
+        //sama metoda obslugujaca zdarzenie PropertyChanged - wywołuje zdarzenie PropertyChanged i przekazuje nazwę właściwości która się zmieniła
+        private void OnPropertyChanged(string propertyName)
+        {
+            //w momencie zmiany właściwości o nazwie propertyName
+            //wywołujemy zdarzenie PropertyChanged
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
 
         //konstruktor - ten wymaga podania wszytkich parametrów przy tworzeniu obiektu
         public Produkt(string nazwa, double cena, string kategoria, int ilosc)

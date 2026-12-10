@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="KatalogMobilny.ProductListPage"
+             xmlns:local="clr-namespace:KatalogMobilny"
              Title="ProductListPage">
     <Grid RowSpacing="8" Padding="16">
         <Grid.RowDefinitions>
@@ -22,13 +23,30 @@
                        HorizontalOptions="Center" 
                        VerticalOptions="Center" />
             </CollectionView.EmptyView>
+            <!-- wzorzec JEDNEGO WIERSZA na liście produktów -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Produkt">
+                    <Grid ColumnDefinitions="*,Auto" Padding="12,8" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Padding="8">
+                        <Label Text="{Binding Nazwa}" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="{Binding Kategoria}" 
+                               FontSize="13" TextColor="Gray"/>
+                        <Label Text="{Binding Cena, StringFormat='Cena: {0:C}'}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" VerticalOptions="Center"
+                               Text="{Binding Ilosc, StringFormat='{0} szt'}"/>
+                    </Grid>
+                    
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
         </CollectionView>
         <VerticalStackLayout Grid.Row="2">
             <Label x:Name="ProductCountLabel" Text="Produktów: 0" />
             <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" />
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                 <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
                 <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="RemoveProduct" />
+                <Button Grid.Column="2" HeightRequest="48" Text="+10 zł" Clicked="EditProduct" />
             </Grid>
         </VerticalStackLayout>
     </Grid>
