@@ -74,4 +74,11 @@ public partial class ProductListPage : ContentPage
 
         }
     }
-}       
+    //async void można używać w event handlerach,
+    //ale nie jest to zalecane w innych przypadkach,
+    //ponieważ nie pozwala na prawidłowe obsłużenie wyjątków.
+    private async void NewProduct(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(NewProductPage));
+    }
+}
