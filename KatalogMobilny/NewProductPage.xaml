@@ -48,7 +48,7 @@
             <Label Grid.Row="6" Grid.Column="0" Text="Opis" x:Name="EtykietaWartosc"/><!-- tu wyświetlamy info o zmianach -->
         <Button Grid.Row="8" Grid.Column="0" Text="Dodaj produkt" Clicked="NowyProdukt_Clicked"/>
         <Button Grid.Row="8" Grid.Column="1" Text="Reset" Clicked="Reset_Clicked"/>
-        
+        <!-- zapakować guziki w grida i dorobić samodzielnie guzik anuluj wracający do listy-->
         <Label Grid.Row="9" Grid.ColumnSpan="2" x:Name="EtykietaWyniku" Text=""/>
 
     </Grid>
